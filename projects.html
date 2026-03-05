@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILA | المشاريع</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="app.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <h2 class="logo">SILA</h2>
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html">المشاريع</a>
+        <a href="dashboard.html" id="dashboard-link">لوحة المستثمر</a>
+        <a href="login.html" id="login-link">تسجيل الدخول</a>
+        <a href="/api/logout" id="logout-link" style="display: none;">تسجيل الخروج</a>
+    </div>
+</div>
+
+<section class="projects-hero">
+    <div class="container">
+        <div class="projects-header">
+            <span class="hero-badge">فرص استثمارية مميزة</span>
+            <h1 class="section-title">المشاريع المتاحة للاستثمار</h1>
+            <p>اكتشف مشاريع عقارية مختارة بعناية توفر عوائد مجزية وآمنة</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <div class="container">
+        <div class="projects-grid">
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" alt="السيب بلازا">
+                <div class="project-info">
+                    <h3>مشروع السيب بلازا</h3>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🏢</span>
+                            <span>تجاري + شقق</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📈</span>
+                            <span>عائد متوقع: <strong>12%</strong></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span>السيب، مسقط</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='invest.html?project=' + encodeURIComponent('السيب بلازا')">تفاصيل المشروع</button>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471" alt="الخوض تاور">
+                <div class="project-info">
+                    <h3>مشروع الخوض تاور</h3>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🏠</span>
+                            <span>شقق سكنية</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📈</span>
+                            <span>عائد متوقع: <strong>10%</strong></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span>الخوض، مسقط</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='invest.html?project=' + encodeURIComponent('الخوض تاور')">تفاصيل المشروع</button>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab" alt="مشروع جديد">
+                <div class="project-info">
+                    <h3>مشروع القرم ريزيدنس</h3>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🏘️</span>
+                            <span>فلل فاخرة</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📈</span>
+                            <span>عائد متوقع: <strong>14%</strong></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span>القرم، مسقط</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='invest.html?project=' + encodeURIComponent('القرم ريزيدنس')">تفاصيل المشروع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Card animations on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        observer.observe(card);
+    });
+</script>
+
+</body>
+</html>

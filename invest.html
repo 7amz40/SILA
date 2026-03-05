@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILA | تفاصيل الاستثمار</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .invest-hero {
+            background: linear-gradient(135deg, rgba(10, 34, 64, 0.95), rgba(0, 20, 40, 0.9)),
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2 class="logo">SILA</h2>
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html">المشاريع</a>
+        <a href="dashboard.html" id="dashboard-link">لوحة المستثمر</a>
+        <a href="login.html" id="login-link">تسجيل الدخول</a>
+        <a href="/api/logout" id="logout-link" style="display: none;">تسجيل الخروج</a>
+    </div>
+</div>
+
+<section class="invest-hero" style="min-height: 60vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="invest-header">
+            <span class="hero-badge">دليل الاستثمار العقاري</span>
+            <h1 id="project-title">كيف تستثمر في المشروع</h1>
+            <p>دليل شامل لفهم عملية الاستثمار العقاري الجماعي</p>
+        </div>
+    </div>
+</section>
+
+<section class="invest-details" style="background: var(--bg);">
+    <div class="container">
+        <!-- Project Dynamic Content -->
+        <div id="project-specific-details" style="margin-bottom: 4rem; display: none;">
+            <div id="dyn-image-container" style="margin-bottom: 2rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);">
+                <img id="dyn-image" src="" alt="صورة المشروع" style="width: 100%; height: 450px; object-fit: cover;">
+            </div>
+            
+            <!-- Project Gallery -->
+            <div id="dyn-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <!-- Gallery images will be inserted here -->
+            </div>
+
+            <div class="card" style="padding: 2.5rem; background: var(--glass); margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                    <div class="detail-item">
+                        <span style="font-size: 2rem;">💰</span>
+                        <div>
+                            <h4 style="color: var(--accent);">الحد الأدنى للاستثمار</h4>
+                            <p id="dyn-min-invest">100 ريال عماني</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span style="font-size: 2rem;">📈</span>
+                        <div>
+                            <h4 style="color: var(--accent);">العائد المتوقع</h4>
+                            <p id="dyn-return">12% سنوياً</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span style="font-size: 2rem;">⏳</span>
+                        <div>
+                            <h4 style="color: var(--accent);">مدة الاستثمار</h4>
+                            <p id="dyn-duration">3 سنوات</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span style="font-size: 2rem;">📍</span>
+                        <div>
+                            <h4 style="color: var(--accent);">الموقع</h4>
+                            <p id="dyn-location">مسقط</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="dyn-description" style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--accent);">وصف المشروع</h3>
+                    <p style="line-height: 1.8; opacity: 0.9;">هذا المشروع يمثل فرصة استثمارية فريدة في قلب مسقط، حيث يتميز بموقعه الاستراتيجي وعوائده المستقرة.</p>
+                </div>
+
+                <div id="dyn-extra-details" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; border-top: 1px solid var(--card-border); padding-top: 2rem;">
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">مميزات المشروع</h4>
+                        <ul id="dyn-features" class="detail-list">
+                            <!-- Features will be inserted here -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">الجدول الزمني</h4>
+                        <ul id="dyn-timeline" class="detail-list" style="list-style: none;">
+                            <!-- Timeline will be inserted here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="investment-process">
+            <h2 class="section-title">عملية الاستثمار خطوة بخطوة</h2>
+            
+            <div class="process-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>اختيار المشروع</h3>
+                        <p>تصفح المشاريع المتاحة واختر المشروع الذي يناسب أهدافك الاستثمارية. كل مشروع يحتوي على تفاصيل كاملة عن الموقع، نوع العقار، العائد المتوقع، ومدة الاستثمار.</p>
+                        <ul class="detail-list">
+                            <li>دراسة موقع المشروع والمنطقة المحيطة</li>
+                            <li>مراجعة العائد المتوقع ومدة الاستثمار</li>
+                            <li>قراءة تقرير التقييم العقاري</li>
+                            <li>مراجعة سجل المطور العقاري</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>تحديد مبلغ الاستثمار</h3>
+                        <p>يمكنك البدء بمبلغ صغير من 100 ريال عماني. تذكر أن التنويع هو مفتاح النجاح - استثمر في عدة مشاريع لتقليل المخاطر.</p>
+                        <ul class="detail-list">
+                            <li>الحد الأدنى: 100 ريال عماني</li>
+                            <li>يمكنك زيادة استثمارك في أي وقت</li>
+                            <li>نوصي بتوزيع استثماراتك على 3-5 مشاريع مختلفة</li>
+                            <li>احسب النسبة المئوية من ملكيتك في المشروع</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>إتمام عملية الشراء</h3>
+                        <p>بعد تحديد المبلغ، أكمل عملية الدفع الآمنة عبر المنصة. ستحصل على شهادة ملكية رقمية فور إتمام العملية.</p>
+                        <ul class="detail-list">
+                            <li>طرق دفع متعددة وآمنة (بطاقات ائتمانية، تحويل بنكي)</li>
+                            <li>تشفير كامل لبيانات الدفع</li>
+                            <li>استلام شهادة ملكية رقمية فورية</li>
+                            <li>تأكيد بالبريد الإلكتروني والرسائل النصية</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>متابعة المشروع</h3>
+                        <p>تابع تقدم المشروع من خلال لوحة التحكم الخاصة بك. ستتلقى تحديثات منتظمة عن سير العمل.</p>
+                        <ul class="detail-list">
+                            <li>تقارير شهرية عن تقدم البناء</li>
+                            <li>صور وفيديوهات من موقع المشروع</li>
+                            <li>تحديثات فورية عن أي تطورات مهمة</li>
+                            <li>إشعارات عند وصول العوائد</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>استلام العوائد</h3>
+                        <p>احصل على عوائدك بشكل منتظم حسب نوع المشروع - شهرياً أو ربع سنوياً أو سنوياً.</p>
+                        <ul class="detail-list">
+                            <li>تحويل العوائد مباشرة إلى حسابك البنكي</li>
+                            <li>إعادة استثمار العوائد تلقائياً (اختياري)</li>
+                            <li>تقارير ضريبية سنوية</li>
+                            <li>شفافية كاملة في حساب العوائد</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="investment-benefits">
+            <h2 class="section-title">مزايا الاستثمار العقاري الجماعي</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💵</div>
+                    <h3>رأس مال منخفض</h3>
+                    <p>ابدأ استثمارك بمبلغ 100 ريال عماني فقط، بدلاً من مئات الآلاف المطلوبة لشراء عقار كامل</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>تنويع سهل</h3>
+                    <p>وزع استثماراتك على عدة مشاريع في مناطق مختلفة لتقليل المخاطر وزيادة فرص النجاح</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>بدون التزامات طويلة</h3>
+                    <p>لا حاجة لإدارة العقار أو صيانته، كل شيء يتم إدارته من قبل محترفين</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>شفافية كاملة</h3>
+                    <p>تابع كل تفاصيل المشروع والعوائد من خلال لوحة التحكم الذكية</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔐</div>
+                    <h3>أمان قانوني</h3>
+                    <p>استثمارك محمي بعقود قانونية وشهادات ملكية رسمية</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>دخل سلبي</h3>
+                    <p>احصل على دخل منتظم دون بذل أي جهد في الإدارة أو التشغيل</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="investment-risks">
+            <h2 class="section-title">المخاطر والاعتبارات المهمة</h2>
+            <div class="risk-content">
+                <div class="risk-warning">
+                    <h3>⚠️ تنويه مهم</h3>
+                    <p>كل استثمار يحمل درجة من المخاطر. من المهم فهم هذه المخاطر قبل اتخاذ قرار الاستثمار.</p>
+                </div>
+                <div class="risks-list">
+                    <div class="risk-item">
+                        <h4>مخاطر السوق</h4>
+                        <p>قد تتأثر قيمة العقار بتقلبات سوق العقارات المحلي والاقتصاد العام</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>مخاطر السيولة</h4>
+                        <p>قد يستغرق بيع حصتك بعض الوقت، حيث أن الاستثمارات العقارية ليست سائلة مثل الأسهم</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>مخاطر البناء</h4>
+                        <p>قد تحدث تأخيرات في البناء أو زيادة في التكاليف تؤثر على العوائد المتوقعة</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>مخاطر الإيجار</h4>
+                        <p>قد تكون هناك فترات شاغرة بين المستأجرين تؤثر على الدخل الإيجاري</p>
+                    </div>
+                </div>
+                <div class="risk-mitigation">
+                    <h3>كيف نقلل المخاطر؟</h3>
+                    <ul class="detail-list">
+                        <li>اختيار دقيق للمشاريع من قبل خبراء عقاريين</li>
+                        <li>دراسة جدوى شاملة لكل مشروع</li>
+                        <li>تأمين شامل على المشاريع</li>
+                        <li>تنويع المحفظة عبر مشاريع متعددة</li>
+                        <li>متابعة دقيقة ومستمرة للمشاريع</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="investment-types">
+            <h2 class="section-title">أنواع الاستثمارات المتاحة</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <h3>🏢 العقارات التجارية</h3>
+                    <p><strong>العائد المتوقع:</strong> 12-18% سنوياً</p>
+                    <p><strong>المدة:</strong> 3-5 سنوات</p>
+                    <p><strong>المميزات:</strong> عوائد أعلى، عقود إيجار طويلة</p>
+                    <p><strong>الأمثلة:</strong> مراكز تسوق، مكاتب، محلات تجارية</p>
+                </div>
+                <div class="type-card">
+                    <h3>🏠 العقارات السكنية</h3>
+                    <p><strong>العائد المتوقع:</strong> 8-12% سنوياً</p>
+                    <p><strong>المدة:</strong> 2-4 سنوات</p>
+                    <p><strong>المميزات:</strong> طلب مستقر، مخاطر أقل</p>
+                    <p><strong>الأمثلة:</strong> شقق، فلل، مجمعات سكنية</p>
+                </div>
+                <div class="type-card">
+                    <h3>🏗️ مشاريع التطوير</h3>
+                    <p><strong>العائد المتوقع:</strong> 15-25% عند البيع</p>
+                    <p><strong>المدة:</strong> 1-3 سنوات</p>
+                    <p><strong>المميزات:</strong> عوائد رأسمالية عالية</p>
+                    <p><strong>الأمثلة:</strong> مشاريع تطوير جديدة، إعادة تأهيل</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="investment-calculator">
+            <h2 class="section-title">احسب عوائدك المتوقعة</h2>
+            <div class="calculator-box">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label>مبلغ الاستثمار (ريال عماني)</label>
+                        <input type="number" id="investment-amount" value="1000" min="100">
+                    </div>
+                    <div class="input-group">
+                        <label>العائد السنوي المتوقع (%)</label>
+                        <input type="number" id="return-rate" value="12" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>مدة الاستثمار (سنوات)</label>
+                        <input type="number" id="investment-duration" value="3" min="1" max="10">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateReturns()">احسب العوائد</button>
+                </div>
+                <div class="calculator-results" id="results">
+                    <h3>النتائج:</h3>
+                    <div class="result-item">
+                        <span>العائد السنوي:</span>
+                        <strong id="annual-return">120 ريال</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>إجمالي العوائد:</span>
+                        <strong id="total-return">360 ريال</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>المبلغ النهائي:</span>
+                        <strong id="final-amount">1,360 ريال</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>ما هو الحد الأدنى للاستثمار؟</h3>
+                    <p>الحد الأدنى هو 100 ريال عماني، مما يجعل الاستثمار العقاري متاحاً للجميع.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>متى سأحصل على عوائدي؟</h3>
+                    <p>يعتمد ذلك على نوع المشروع. العقارات الإيجارية توفر عوائد شهرية أو ربع سنوية، بينما مشاريع التطوير توفر عوائد عند البيع.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>هل يمكنني بيع حصتي قبل نهاية المشروع؟</h3>
+                    <p>نعم، يمكنك عرض حصتك للبيع في السوق الثانوية على المنصة، لكن قد يستغرق الأمر بعض الوقت لإيجاد مشتري.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>كيف يتم اختيار المشاريع؟</h3>
+                    <p>نختار المشاريع بعناية فائقة بناءً على موقعها، جودة المطور، دراسة الجدوى، والعائد المتوقع.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>هل الاستثمار مضمون؟</h3>
+                    <p>لا يوجد استثمار مضمون 100%. نحن نبذل قصارى جهدنا لتقليل المخاطر، لكن عوائد الاستثمار غير مضمونة.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>ماذا يحدث إذا فشل المشروع؟</h3>
+                    <p>في حالات نادرة جداً، قد لا يحقق المشروع العوائد المتوقعة. لدينا تأمينات وضمانات للحد من الخسائر المحتملة.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-invest">
+            <h2>مستعد للبدء؟</h2>
+            <p>انضم إلى مئات المستثمرين الناجحين على منصة SILA</p>
+            <div class="cta-buttons">
+                <a href="projects.html"><button class="btn btn-primary btn-large">تصفح المشاريع</button></a>
+                <a href="signup.html"><button class="btn btn-secondary btn-large">إنشاء حساب</button></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Project data
+    const projectsData = {
+        'السيب بلازا': {
+            image: 'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800',
+            gallery: [
+                'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800',
+                'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800',
+                'https://images.unsplash.com/photo-1512403735658-221b67f19107?w=800',
+                'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800'
+            ],
+            minInvest: '250 ريال عماني',
+            return: '12% سنوياً',
+            duration: '3 سنوات',
+            location: 'السيب، مسقط',
+            description: 'مشروع تجاري سكني متكامل يقع في منطقة السيب الحيوية. يتكون المشروع من محلات تجارية في الطابق الأرضي وشقق سكنية فاخرة في الطوابق العليا، مما يضمن تدفقاً نقدياً مستمراً من الإيجارات.',
+            features: [
+                'موقع استراتيجي على الشارع العام',
+                'نظام أمني متطور 24/7',
+                'مواقف سيارات ذكية',
+                'تشطيبات رخامية إيطالية',
+                'نظام تكييف مركزي ذكي'
+            ],
+            timeline: [
+                '2026: بدء الأعمال الإنشائية',
+                '2027: اكتمال الهيكل والتشطيبات',
+                '2028: التسليم والتشغيل'
+            ]
+        },
+        'الخوض تاور': {
+            image: 'https://images.unsplash.com/photo-1545324418-f1d3c5b5a291?w=800',
+            gallery: [
+                'https://images.unsplash.com/photo-1460317442991-0ec239f36391?w=800',
+                'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800',
+                'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800',
+                'https://images.unsplash.com/photo-1527359443443-84a18accb36e?w=800'
+            ],
+            minInvest: '200 ريال عماني',
+            return: '10% سنوياً',
+            duration: '4 سنوات',
+            location: 'الخوض، مسقط',
+            description: 'برج سكني حديث في قلب منطقة الخوض. يتميز بتصاميم عصرية ومرافق متكاملة مثل صالة رياضية وحوض سباحة، ويستهدف فئة الشباب والعائلات الصغيرة.',
+            features: [
+                'إطلالات بانورامية',
+                'نادي صحي وحوض سباحة',
+                'أنظمة منزلية ذكية',
+                'مقاهي ومطاعم أرضية'
+            ],
+            timeline: [
+                '2026: الأساسات والخرسانة',
+                '2027: الطوابق المتكررة',
+                '2028: اكتمال المشروع'
+            ]
+        },
+        'القرم ريزيدنس': {
+            image: 'https://images.unsplash.com/photo-1600585154340-be6199f36a09?w=800',
+            gallery: [
+                'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800',
+                'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800',
+                'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800',
+                'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800'
+            ],
+            minInvest: '500 ريال عماني',
+            return: '14% سنوياً',
+            duration: '2.5 سنة',
+            location: 'القرم، مسقط',
+            description: 'مجمع فلل فاخرة في منطقة القرم الراقية. يركز المشروع على التطوير والبيع السريع لتحقيق عوائد رأسمالية عالية للمستثمرين في فترة زمنية وجيزة.',
+            features: [
+                'تشطيبات سوبر ديلوكس',
+                'حدائق خاصة لكل فيلا',
+                'أنظمة أمان وذكاء اصطناعي',
+                'مسابح خاصة اختيارية'
+            ],
+            timeline: [
+                '2025: بدء التجهيزات',
+                '2026: البناء الإنشائي',
+                '2027: التسليم النهائي'
+            ]
+        }
+    };
+
+    // Get project name from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectName = urlParams.get('project');
+    
+    if (projectName && projectsData[projectName]) {
+        const data = projectsData[projectName];
+        document.getElementById('project-title').textContent = projectName;
+        document.getElementById('project-specific-details').style.display = 'block';
+        
+        // Update image
+        document.getElementById('dyn-image').src = data.image;
+        document.getElementById('dyn-image').alt = projectName;
+
+        // Update Gallery
+        const galleryContainer = document.getElementById('dyn-gallery');
+        galleryContainer.innerHTML = '';
+        data.gallery.forEach(imgUrl => {
+            const img = document.createElement('img');
+            img.src = imgUrl;
+            img.style.width = '100%';
+            img.style.height = '120px';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = 'var(--radius-sm)';
+            img.style.cursor = 'pointer';
+            img.onclick = () => document.getElementById('dyn-image').src = imgUrl;
+            galleryContainer.appendChild(img);
+        });
+
+        // Update Features
+        const featuresContainer = document.getElementById('dyn-features');
+        featuresContainer.innerHTML = '';
+        data.features.forEach(feature => {
+            const li = document.createElement('li');
+            li.textContent = feature;
+            featuresContainer.appendChild(li);
+        });
+
+        // Update Timeline
+        const timelineContainer = document.getElementById('dyn-timeline');
+        timelineContainer.innerHTML = '';
+        data.timeline.forEach(step => {
+            const li = document.createElement('li');
+            li.style.padding = '0.5rem 0 0.5rem 2rem';
+            li.style.position = 'relative';
+            li.style.fontSize = '1.05rem';
+            li.style.opacity = '0.9';
+            li.innerHTML = `<span style="position:absolute; left:0; color:var(--accent);">●</span> ${step}`;
+            timelineContainer.appendChild(li);
+        });
+        
+        // Hide general investment guide sections when viewing specific project details
+        const generalSections = document.querySelectorAll('.investment-process, .investment-benefits, .investment-risks, .investment-types, .faq-section');
+        generalSections.forEach(section => section.style.display = 'none');
+        
+        // Update header badge
+        document.querySelector('.hero-badge').textContent = 'تفاصيل المشروع';
+        document.querySelector('.invest-header p').textContent = 'معلومات استثمارية مفصلة حول ' + projectName;
+
+        document.getElementById('dyn-min-invest').textContent = data.minInvest;
+        document.getElementById('dyn-return').textContent = data.return;
+        document.getElementById('dyn-duration').textContent = data.duration;
+        document.getElementById('dyn-location').textContent = data.location;
+        document.getElementById('dyn-description').querySelector('p').textContent = data.description;
+        
+        // Update calculator defaults based on project
+        const rateValue = parseInt(data.return);
+        const durationValue = parseInt(data.duration);
+        document.getElementById('return-rate').value = rateValue;
+        document.getElementById('investment-duration').value = durationValue;
+        document.getElementById('investment-amount').value = parseInt(data.minInvest);
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Calculate returns
+    function calculateReturns() {
+        const amount = parseFloat(document.getElementById('investment-amount').value);
+        const rate = parseFloat(document.getElementById('return-rate').value) / 100;
+        const duration = parseFloat(document.getElementById('investment-duration').value);
+        
+        const annualReturn = amount * rate;
+        const totalReturn = annualReturn * duration;
+        const finalAmount = amount + totalReturn;
+        
+        document.getElementById('annual-return').textContent = annualReturn.toFixed(2) + ' ريال';
+        document.getElementById('total-return').textContent = totalReturn.toFixed(2) + ' ريال';
+        document.getElementById('final-amount').textContent = finalAmount.toFixed(2) + ' ريال';
+    }
+    
+    // Initialize calculator on load
+    calculateReturns();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILA | لوحة المستثمر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-container {
+            padding: 2rem 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .welcome-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        .stat-card h4 {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .projects-table {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-active { background: rgba(0, 212, 170, 0.1); color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2 class="logo">SILA</h2>
+    <div class="nav-links" id="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="projects.html">المشاريع</a>
+        <a href="dashboard.html" id="dashboard-link">لوحة المستثمر</a>
+        <a href="login.html" id="login-link">تسجيل الدخول</a>
+        <a href="/api/logout" id="logout-link" style="display: none;">تسجيل الخروج</a>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <div class="welcome-header">
+        <h1>مرحباً، مستثمر SILA</h1>
+        <div class="date" id="current-date"></div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h4>إجمالي الاستثمارات</h4>
+            <div class="value">0 ريال</div>
+        </div>
+        <div class="stat-card">
+            <h4>العوائد المحققة</h4>
+            <div class="value">0 ريال</div>
+        </div>
+        <div class="stat-card">
+            <h4>عدد المشاريع</h4>
+            <div class="value">0</div>
+        </div>
+        <div class="stat-card">
+            <h4>المحفظة النقدية</h4>
+            <div class="value">0 ريال</div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="projects-table">
+            <h3>استثماراتي الحالية</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المشروع</th>
+                        <th>المبلغ المستثمر</th>
+                        <th>العائد</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 3rem; opacity: 0.6;">
+                            لا توجد استثمارات نشطة حالياً. ابدأ بالاستثمار الآن!
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="stat-card" style="text-align: right;">
+            <h3>توزيع المحفظة</h3>
+            <div class="chart-placeholder" style="margin-top: 1.5rem;">
+                الرسم البياني سيظهر هنا عند بدء الاستثمار
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('ar-OM', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+</script>
+</body>
+</html>
